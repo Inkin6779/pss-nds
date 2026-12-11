@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubhouse Games</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="game-frame" allowfullscreen></iframe>
+    <script>
+        const pathParts = window.location.pathname.split('/');
+        pathParts.pop();
+        const folderName = pathParts.pop();
+        const gameFile = "game.nds";
+        document.getElementById('game-frame').src = `../play.html?file-name=${folderName}/${gameFile}`;
+    </script>
+</body>
+</html>
